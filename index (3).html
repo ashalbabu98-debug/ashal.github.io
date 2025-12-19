@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Giri Ashal | Web Programming Project</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:linear-gradient(to bottom,#0f2027,#203a43,#2c5364);
+  color:#fff;
+  line-height:1.6;
+}
+header{
+  background:#0b1c2d;
+  padding:20px;
+  text-align:center;
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin-top:10px;
+}
+nav a{
+  color:#7dd3fc;
+  text-decoration:none;
+  font-weight:bold;
+}
+nav a:hover{text-decoration:underline}
+
+section{
+  margin:30px auto;
+  padding:25px;
+  width:90%;
+  max-width:1000px;
+  background:rgba(255,255,255,0.08);
+  border-radius:8px;
+}
+
+h2{color:#7dd3fc;margin-bottom:10px}
+
+.flex{display:flex;gap:20px;flex-wrap:wrap}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+}
+
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.3)}
+
+input,textarea,button{
+  width:100%;
+  padding:8px;
+  margin-top:8px;
+  border:none;
+  border-radius:5px;
+}
+
+button{
+  background:#7dd3fc;
+  color:#002b36;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+footer{
+  text-align:center;
+  padding:15px;
+  color:#b0c7d1;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Giri Ashal</h1>
+<p>Student ID: 20251475 | Web Programming</p>
+
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#schedule">Schedule</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#form">Form</a></li>
+<li><a href="#js">JavaScript</a></li>
+<li><a href="#reflection">Reflection</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+
+<!-- 1 -->
+<section id="home">
+<h2>Home</h2>
+<p>
+This is a single-page, multi-section homepage created for my Web Programming course.
+It demonstrates HTML5, CSS3, and JavaScript fundamentals.
+</p>
+</section>
+
+<!-- 2 -->
+<section id="about">
+<h2>About Me</h2>
+<div class="flex">
+<img src="https://via.placeholder.com/150" alt="Profile">
+<p>
+My name is <strong>Giri Ashal</strong>. I am an IT student learning web development.
+This project shows my understanding of front-end technologies.
+</p>
+</div>
+</section>
+
+<!-- 3 -->
+<section id="education">
+<h2>Education</h2>
+<ul>
+<li>Bachelor in Information Technology</li>
+<li>Web Programming Course</li>
+</ul>
+</section>
+
+<!-- 4 -->
+<section id="skills">
+<h2>Skills</h2>
+<div class="grid">
+<div>HTML5</div>
+<div>CSS3</div>
+<div>JavaScript</div>
+<div>Flexbox & Grid</div>
+<div>Responsive Design</div>
+</div>
+</section>
+
+<!-- 5 -->
+<section id="schedule">
+<h2>Weekly Schedule</h2>
+
+<input id="course" placeholder="Course Name">
+<input id="day" placeholder="Day">
+<input id="time" type="time">
+<button onclick="addSchedule()">Add Schedule</button>
+
+<table>
+<thead>
+<tr><th>#</th><th>Course</th><th>Day</th><th>Time</th></tr>
+</thead>
+<tbody id="scheduleBody"></tbody>
+</table>
+</section>
+
+<!-- 6 -->
+<section id="projects">
+<h2>Projects</h2>
+<ol>
+<li>Student Homepage</li>
+<li>JavaScript Schedule Manager</li>
+<li>HTML & CSS Practice</li>
+</ol>
+</section>
+
+<!-- 7 -->
+<section id="gallery">
+<h2>Gallery (Media Tags)</h2>
+<img src="https://via.placeholder.com/300">
+<img src="https://via.placeholder.com/300">
+</section>
+
+<!-- 8 -->
+<section id="form">
+<h2>Contact Form</h2>
+<form onsubmit="submitForm(event)">
+<input placeholder="Name" required>
+<input type="email" placeholder="Email" required>
+<textarea placeholder="Message"></textarea>
+<button>Send</button>
+</form>
+<p id="formMsg"></p>
+</section>
+
+<!-- 9 -->
+<section id="js">
+<h2>JavaScript Demonstration</h2>
+<p id="jsText">Click the button to change this text.</p>
+<button onclick="changeText()">Click Me</button>
+</section>
+
+<!-- 10 -->
+<section id="reflection">
+<h2>Course Reflection</h2>
+<p>
+Through this course, I learned HTML structure, CSS layouts, and JavaScript logic.
+I also learned how to host a website using GitHub Pages.
+</p>
+</section>
+
+</main>
+
+<footer>
+© <span id="year"></span> Giri Ashal
+</footer>
+
+<script>
+let schedules = [];
+
+function addSchedule(){
+  const c = course.value;
+  const d = day.value;
+  const t = time.value;
+  schedules.push({c,d,t});
+
+  scheduleBody.innerHTML="";
+  for(let i=0;i<schedules.length;i++){
+    scheduleBody.innerHTML+=
+    `<tr>
+      <td>${i+1}</td>
+      <td>${schedules[i].c}</td>
+      <td>${schedules[i].d}</td>
+      <td>${schedules[i].t}</td>
+    </tr>`;
+  }
+}
+
+function submitForm(e){
+  e.preventDefault();
+  document.getElementById("formMsg").textContent =
+  "Form submitted successfully using JavaScript.";
+}
+
+function changeText(){
+  document.getElementById("jsText").textContent =
+  "Text changed using DOM manipulation!";
+}
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+</script>
+
+</body>
+</html>
